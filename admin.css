@@ -1,0 +1,471 @@
+.admin-auth-page {
+    min-height: calc(100vh - 130px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-login-card {
+    max-width: 420px;
+}
+
+.admin-home-link {
+    margin-left: 0;
+    text-decoration: none;
+}
+
+.admin-dashboard-page {
+    max-width: 1180px;
+}
+
+.admin-page-section {
+    animation: fadeIn 0.4s ease;
+}
+
+.admin-dashboard-header {
+    margin-bottom: 24px;
+}
+
+.admin-dashboard-header h1 {
+    color: var(--text-primary);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.admin-dashboard-header p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.admin-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px auto;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding: 18px;
+}
+
+.admin-search,
+.admin-filter {
+    border-radius: 12px;
+}
+
+.admin-appointments-list {
+    display: grid;
+    gap: 12px;
+}
+
+.admin-appointment-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #edf2f7;
+    border-radius: 18px;
+    box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.05),
+        0 2px 8px rgba(15, 23, 42, 0.03);
+    padding: 16px 18px;
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.admin-appointment-row:hover {
+    transform: translateY(-2px);
+    border-color: #d8e8fb;
+    background: #fbfdff;
+    box-shadow:
+        0 14px 28px rgba(15, 23, 42, 0.08),
+        0 6px 14px rgba(15, 23, 42, 0.05);
+}
+
+.admin-appointment-row:focus {
+    outline: none;
+    border-color: var(--appointment-blue);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+}
+
+.admin-row-main {
+    min-width: 0;
+}
+
+.admin-row-main h3 {
+    color: #111827;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 5px;
+}
+
+.admin-row-main p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.admin-row-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.admin-status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-trash-filter {
+    white-space: nowrap;
+}
+
+.admin-trash-filter.active {
+    background: var(--primary-blue);
+}
+
+.admin-row-menu {
+    position: relative;
+}
+
+.admin-menu-trigger {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: var(--icon-bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.admin-menu-trigger:hover {
+    background: var(--icon-bg-hover);
+    color: var(--text-primary);
+}
+
+.admin-row-menu-list {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    min-width: 120px;
+    display: none;
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    z-index: 20;
+}
+
+.admin-row-menu.show .admin-row-menu-list {
+    display: block;
+}
+
+.admin-row-menu-list button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    color: var(--error-red);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 9px 10px;
+    text-align: left;
+}
+
+.admin-row-menu-list button:hover {
+    background: #fff1f2;
+}
+
+.admin-status-btn {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 9px 12px;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.admin-status-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-status-btn.approved {
+    background: #e7f4ea;
+    color: #1f9254;
+}
+
+.admin-status-btn.cancelled {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.admin-status-btn.rejected {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.admin-status-btn.completed {
+    background: #e8f1ff;
+    color: var(--primary-blue);
+}
+
+.admin-status-btn.active {
+    border-color: currentColor;
+    box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.status.cancelled {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.status.under-review {
+    background: #eff6ff;
+    color: var(--primary-blue);
+}
+
+.status.confirmed {
+    background: #e7f4ea;
+    color: #1f9254;
+}
+
+.status.rejected {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.status.approved {
+    background: #e7f4ea;
+    color: #1f9254;
+}
+
+.status.completed {
+    background: #e8f1ff;
+    color: var(--primary-blue);
+}
+
+.admin-empty-state {
+    display: none;
+}
+
+.admin-services-header {
+    margin-bottom: 18px;
+}
+
+.admin-services-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 auto 18px;
+    max-width: 800px;
+}
+
+.admin-services-list {
+    margin-top: 0;
+}
+
+.admin-service-card-header {
+    cursor: default;
+}
+
+.admin-service-card-body {
+    padding-top: 0;
+}
+
+.admin-service-card-body p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.admin-service-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.admin-service-actions .secondary-btn {
+    margin-left: 0;
+}
+
+.admin-service-delete {
+    padding: 10px 20px;
+}
+
+.admin-service-modal-card {
+    max-width: 520px;
+}
+
+.admin-service-textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-primary);
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.admin-service-textarea:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    background: #ffffff;
+}
+
+.admin-detail-card {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+
+.admin-detail-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.admin-date-choice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: 10px;
+    align-items: center;
+}
+
+.admin-date-choice select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+}
+
+.admin-date-choice select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    background: #ffffff;
+}
+
+.admin-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    background: var(--primary-blue);
+    color: #ffffff;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0;
+    padding: 14px 18px;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+    z-index: 2500;
+}
+
+.admin-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.admin-confirm-card {
+    max-width: 430px;
+}
+
+.admin-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+@media (max-width: 850px) {
+    .admin-nav-center {
+        display: flex;
+        width: auto;
+    }
+
+    .admin-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-appointment-row {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-status-actions {
+        justify-content: flex-start;
+    }
+
+    .admin-services-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-dashboard-header h1 {
+        font-size: 28px;
+    }
+
+    .admin-status-actions {
+        justify-content: flex-start;
+    }
+
+    .admin-status-btn {
+        width: 100%;
+    }
+
+    .admin-confirm-actions {
+        flex-direction: column;
+    }
+
+    .admin-confirm-actions .secondary-btn {
+        margin-left: 0;
+    }
+
+    .admin-service-actions {
+        flex-direction: column;
+    }
+
+    .admin-service-actions .secondary-btn,
+    .admin-service-actions .admin-service-delete {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .admin-date-choice {
+        grid-template-columns: 1fr;
+    }
+}

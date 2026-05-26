@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Quillotes Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+
+            <div class="logo-text">
+                <span class="brand-main">Quillotes Law</span>
+                <span class="brand-sub">Admin Portal</span>
+            </div>
+        </div>
+
+        <div class="nav-center admin-nav-center">
+            <div class="nav-item active" id="admin-appointments-tab">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Admin</span>
+            </div>
+
+            <div class="nav-item" id="admin-services-tab">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Services</span>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <button class="primary-btn" id="admin-logout" type="button">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Log out
+            </button>
+        </div>
+    </nav>
+
+    <main class="container admin-dashboard-page">
+        <section class="admin-page-section" id="admin-appointments-page">
+            <div class="admin-dashboard-header">
+                <div>
+                    <span class="hero-badge">
+                        <i class="fa-solid fa-briefcase"></i>
+                        Appointment Management
+                    </span>
+                    <h1>Admin Dashboard</h1>
+                    <p>Review appointment requests and update their current status.</p>
+                </div>
+            </div>
+
+            <section class="admin-toolbar card">
+                <div class="messages-search admin-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="admin-search-input" placeholder="Search appointments">
+                </div>
+
+                <div class="messages-search admin-filter">
+                    <select id="admin-status-filter" aria-label="Filter by status">
+                        <option value="">All statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <button class="appointment-all-filter admin-trash-filter" id="admin-trash-filter" type="button">
+                    Trash
+                </button>
+            </section>
+
+            <section id="admin-appointments-list" class="admin-appointments-list"></section>
+
+            <div id="admin-empty-state" class="appointments-no-results admin-empty-state">
+                No appointment requests found.
+            </div>
+        </section>
+
+        <section class="admin-page-section" id="admin-services-page" style="display: none;">
+            <div class="services-header admin-services-header">
+                <h2>Services</h2>
+                <p>Manage legal services displayed for administrative reference.</p>
+            </div>
+
+            <div class="admin-services-actions">
+                <button class="primary-btn" id="add-service-trigger" type="button">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Services
+                </button>
+            </div>
+
+            <div id="admin-services-list" class="accordion-container admin-services-list"></div>
+
+            <div id="admin-services-empty" class="appointments-no-results admin-empty-state">
+                No services added yet.
+            </div>
+        </section>
+    </main>
+
+    <div id="admin-appointment-modal" class="modal-overlay">
+        <div class="modal-content card appointment-detail-card admin-detail-card">
+            <span class="close-modal" id="admin-modal-close">&times;</span>
+
+            <div class="card-header">
+                <h2>Appointment Details</h2>
+            </div>
+
+            <div id="admin-modal-content" class="appointment-detail-list"></div>
+        </div>
+    </div>
+
+    <div id="admin-confirm-modal" class="modal-overlay">
+        <div class="modal-content card admin-confirm-card">
+            <span class="close-modal" id="admin-confirm-close">&times;</span>
+            <div class="card-header">
+                <h2 id="admin-confirm-title">Confirm Decision</h2>
+                <p id="admin-confirm-message" class="need-login-text"></p>
+            </div>
+            <div class="admin-confirm-actions">
+                <button class="secondary-btn" id="admin-confirm-cancel" type="button">Cancel</button>
+                <button class="primary-btn" id="admin-confirm-accept" type="button">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-service-modal" class="modal-overlay">
+        <div class="modal-content card admin-service-modal-card">
+            <span class="close-modal" id="admin-service-close">&times;</span>
+
+            <div class="card-header">
+                <h2 id="admin-service-modal-title">Add Services</h2>
+                <p class="need-login-text">Service Information</p>
+            </div>
+
+            <form class="auth-form" id="admin-service-form">
+                <input type="hidden" id="admin-service-id">
+
+                <div class="form-group">
+                    <label>Service Title</label>
+                    <input type="text" id="admin-service-title" placeholder="Legal Consultation" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Service Description</label>
+                    <textarea id="admin-service-description" class="admin-service-textarea" placeholder="Describe the service" required></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn full-width">
+                    Save Service
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
